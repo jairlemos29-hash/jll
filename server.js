@@ -20,7 +20,7 @@ app.get('/', (req, res) => {
 });
 
 // Proxy genérico para Melhor Envio API
-// Rota: /me/* → https://api.melhorenvio.com.br/api/v2/*
+// Rota: /me/* → https://www.melhorenvio.com.br/api/v2/*
 app.all('/me/*', async (req, res) => {
   const path = req.params[0]; // tudo depois de /me/
   const token = req.headers.authorization;
@@ -29,7 +29,7 @@ app.all('/me/*', async (req, res) => {
     return res.status(401).json({ error: 'Token não fornecido. Envie Authorization: Bearer ...' });
   }
 
-  const url = `https://api.melhorenvio.com.br/api/v2/${path}`;
+  const url = `https://www.melhorenvio.com.br/api/v2/${path}`;
   const method = req.method;
 
   const options = {
@@ -89,7 +89,7 @@ app.post('/cotacao', async (req, res) => {
     }]
   };
 
-  const url = 'https://api.melhorenvio.com.br/api/v2/me/shipment/calculate';
+  const url = 'https://www.melhorenvio.com.br/api/v2/me/shipment/calculate';
 
   try {
     const body = JSON.stringify(payload);
